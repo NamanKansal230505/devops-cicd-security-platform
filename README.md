@@ -75,4 +75,4 @@ cat reports/opa-validation-report.md
 ```
 
 ## Author
-**Naman Kansal** - DevOps coursework, MSE 2.
+**Naman Kansal** - DevOps coursework, Make Up exam.
