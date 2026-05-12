@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.env
+*.log
+.coverage
+coverage.xml
+.pytest_cache/
+.scannerwork/
+artifacts/*.tar.gz
+!artifacts/.gitkeep
+backup-configs/
+opa

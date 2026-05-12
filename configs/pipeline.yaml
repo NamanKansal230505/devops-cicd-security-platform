@@ -1,0 +1,37 @@
+pipeline:
+  name: company-devops-pipeline
+  version: "1.0.0"
+  triggers:
+    - branch: development
+      events: [push, pull_request]
+    - branch: production
+      events: [push]
+  stages:
+    - name: source-checkout
+      actions:
+        - checkout
+    - name: build
+      actions:
+        - install-dependencies
+        - compile
+    - name: test
+      actions:
+        - unit-tests
+        - integration-tests
+    - name: security-validation
+      actions:
+        - sonarqube-scan
+        - opa-policy-check
+        - dependency-audit
+    - name: deployment
+      actions:
+        - publish-artifact
+        - deploy-to-environment
+        - smoke-tests
+  rollback:
+    strategy: previous-version
+    enabled: true
+    trigger_on: deployment-failure
+  artifacts:
+    path: artifacts/
+    retention_days: 30
