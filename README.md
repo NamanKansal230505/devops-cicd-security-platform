@@ -1,4 +1,4 @@
-﻿# Company DevOps Platform
+# Company DevOps Platform
 
 [![CI - Development](https://github.com/NamanKansal230505/devops-cicd-security-platform/actions/workflows/ci-development.yml/badge.svg?branch=development)](https://github.com/NamanKansal230505/devops-cicd-security-platform/actions/workflows/ci-development.yml)
 [![CD - Production](https://github.com/NamanKansal230505/devops-cicd-security-platform/actions/workflows/cd-production.yml/badge.svg?branch=production)](https://github.com/NamanKansal230505/devops-cicd-security-platform/actions/workflows/cd-production.yml)
@@ -10,30 +10,30 @@ Open Policy Agent policy enforcement.
 ## Repository layout
 ```
 company-devops-platform/
-â”œâ”€â”€ .github/workflows/      # GitHub Actions pipelines (CI dev, CD prod)
-â”œâ”€â”€ artifacts/              # Build/deployment artifacts (gitignored)
-â”œâ”€â”€ configs/                # deployment.yaml, pipeline.yaml, security.conf
-â”œâ”€â”€ deployments/            # Kubernetes-style manifests (input to OPA)
-â”œâ”€â”€ policies/               # OPA Rego policies
-â”‚   â”œâ”€â”€ deployment/
-â”‚   â”œâ”€â”€ security/
-â”‚   â””â”€â”€ container/
-â”œâ”€â”€ reports/                # OPA + SonarQube reports
-â”œâ”€â”€ scripts/                # Linux admin + Git/OPA helper scripts
-â”œâ”€â”€ src/                    # Sample Python application + tests
-â”œâ”€â”€ docker-compose.sonarqube.yml
-â”œâ”€â”€ sonar-project.properties
-â””â”€â”€ README.md
+  .github/workflows/      # GitHub Actions pipelines (CI dev, CD prod)
+  artifacts/              # Build/deployment artifacts (gitignored)
+  configs/                # deployment.yaml, pipeline.yaml, security.conf
+  deployments/            # Kubernetes-style manifests (input to OPA)
+  policies/               # OPA Rego policies
+    deployment/
+    security/
+    container/
+  reports/                # OPA + SonarQube reports
+  scripts/                # Linux admin + Git/OPA helper scripts
+  src/                    # Sample Python application + tests
+  docker-compose.sonarqube.yml
+  sonar-project.properties
+  README.md
 ```
 
 ## Branching strategy
-| Branch       | Purpose                                          | Trigger                        |
-|--------------|--------------------------------------------------|--------------------------------|
-| `development`| Daily development, feature integration           | `ci-development.yml` on push   |
-| `staging`    | Pre-production validation, QA sign-off           | Manual promotion from `development` |
-| `production` | Live release branch                              | `cd-production.yml` on push    |
+| Branch        | Purpose                                          | Trigger                              |
+|---------------|--------------------------------------------------|--------------------------------------|
+| `development` | Daily development, feature integration           | `ci-development.yml` on push         |
+| `staging`     | Pre-production validation, QA sign-off           | Manual promotion from `development`  |
+| `production`  | Live release branch                              | `cd-production.yml` on push          |
 
-Flow: feature â†’ `development` â†’ `staging` â†’ `production`. Merges into
+Flow: feature -> `development` -> `staging` -> `production`. Merges into
 `production` require a green pipeline on `staging` and a passing OPA gate.
 
 ## Quick start
@@ -50,8 +50,8 @@ bash scripts/03_run_opa_validation.sh
 
 ## CI/CD pipeline
 - **Trigger:** push or PR to `development`, push to `production`.
-- **Stages:** Source Checkout â†’ Build â†’ Test â†’ Security Validation
-  (SonarQube + OPA) â†’ Deployment.
+- **Stages:** Source Checkout -> Build -> Test -> Security Validation
+  (SonarQube + OPA) -> Deployment.
 - **Artifacts:** uploaded to `artifacts/` and to the GitHub Actions artifact
   store (retained 14 days).
 - **Rollback:** `cd-production.yml` runs `kubectl rollout undo` on failure.
@@ -64,9 +64,9 @@ quality gate wait, and coverage report path. Reports go to
 `reports/sonarqube/` and to the SonarQube server.
 
 ## Open Policy Agent
-- `policies/deployment/` â€” replicas, namespace, resource limits.
-- `policies/security/` â€” no root user, no privilege escalation.
-- `policies/container/` â€” no `:latest`, no privileged mode, explicit tags.
+- `policies/deployment/` - replicas, namespace, resource limits.
+- `policies/security/` - no root user, no privilege escalation.
+- `policies/container/` - no `:latest`, no privileged mode, explicit tags.
 
 Validate locally:
 ```bash
@@ -75,5 +75,4 @@ cat reports/opa-validation-report.md
 ```
 
 ## Author
-**Naman Kansal** — DevOps coursework, MSE 2 (merged main + feature edits).
-
+**Naman Kansal** - DevOps coursework, MSE 2.
