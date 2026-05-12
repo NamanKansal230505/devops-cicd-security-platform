@@ -1,27 +1,28 @@
 package main
 
+import rego.v1
+
 # Policy: Container validation
-# Enforce image tagging and prevent privileged containers.
 
 banned_tags := {"latest", "dev", "test"}
 
-deny[msg] {
+deny contains msg if {
   input.kind == "Deployment"
-  container := input.spec.template.spec.containers[_]
+  some container in input.spec.template.spec.containers
   container.securityContext.privileged == true
   msg := sprintf("Container '%s' must not run in privileged mode", [container.name])
 }
 
-deny[msg] {
+deny contains msg if {
   input.kind == "Deployment"
-  container := input.spec.template.spec.containers[_]
+  some container in input.spec.template.spec.containers
   not contains(container.image, ":")
   msg := sprintf("Container '%s' image '%s' must include an explicit version tag", [container.name, container.image])
 }
 
-deny[msg] {
+deny contains msg if {
   input.kind == "Deployment"
-  container := input.spec.template.spec.containers[_]
+  some container in input.spec.template.spec.containers
   parts := split(container.image, ":")
   tag := parts[count(parts) - 1]
   banned_tags[tag]

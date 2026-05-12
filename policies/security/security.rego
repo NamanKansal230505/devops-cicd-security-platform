@@ -1,27 +1,27 @@
 package main
 
-# Policy: Security validation
-# Restrict root user execution and require non-root containers.
+import rego.v1
 
-deny[msg] {
+# Policy: Security validation
+
+deny contains msg if {
   input.kind == "Deployment"
-  container := input.spec.template.spec.containers[_]
+  some container in input.spec.template.spec.containers
   container.securityContext.runAsUser == 0
   msg := sprintf("Container '%s' must not run as root (UID 0)", [container.name])
 }
 
-deny[msg] {
+deny contains msg if {
   input.kind == "Deployment"
-  pod := input.spec.template.spec
-  not pod.containers[_].securityContext.runAsNonRoot
-  container := pod.containers[_]
+  some container in input.spec.template.spec.containers
+  not container.securityContext.runAsNonRoot
   not container.securityContext.runAsUser
   msg := sprintf("Container '%s' must set runAsNonRoot=true or runAsUser>0", [container.name])
 }
 
-deny[msg] {
+deny contains msg if {
   input.kind == "Deployment"
-  container := input.spec.template.spec.containers[_]
+  some container in input.spec.template.spec.containers
   container.securityContext.allowPrivilegeEscalation == true
   msg := sprintf("Container '%s' must not allow privilege escalation", [container.name])
 }
