@@ -75,4 +75,5 @@ cat reports/opa-validation-report.md
 ```
 
 ## Author
-**Naman Kansal** â€” DevOps coursework, MSE 2 — main branch edit.
+**Naman Kansal** — DevOps coursework, MSE 2 (merged main + feature edits).
+
